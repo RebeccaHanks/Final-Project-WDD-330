@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Favorites</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EventHub</div>
+
+  <div class="search-area">
+    <input placeholder="Search events...">
+    <button onclick="window.location.href='index.html'">Search</button>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="favorites.html">Favorites</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Favorite Events</h2>
+  <div id="favList" class="events-grid"></div>
+</main>
+
+<script>
+let favs = JSON.parse(localStorage.getItem("favorites")) || [];
+let container = document.getElementById("favList");
+
+// Display favorites
+favs.forEach(e => {
+  let div = document.createElement("div");
+  div.classList.add("card");
+
+  div.innerHTML = `
+    <img src="${e.image}" />
+    <h3>${e.name}</h3>
+    <button onclick="removeFavorite(${e.id})">Remove</button>
+  `;
+
+  container.appendChild(div);
+});
+
+// Remove function
+function removeFavorite(id) {
+  let favs = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  let updated = favs.filter(e => e.id !== id);
+
+  localStorage.setItem("favorites", JSON.stringify(updated));
+
+  location.reload();
+}
+</script>
+
+</body>
+</html>

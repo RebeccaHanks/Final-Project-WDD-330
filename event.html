@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Details</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EventHub</div>
+
+  <div class="search-area">
+    <input placeholder="Search events...">
+    <button onclick="window.location.href='index.html'">Search</button>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="favorites.html">Favorites</a>
+  </nav>
+</header>
+
+<main class="detail-page">
+  <div id="eventDetails"></div>
+
+  <div class="actions">
+    <button onclick="saveFavorite()">Save to Favorites</button>
+    <button onclick="rsvpEvent()">RSVP</button>
+  </div>
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

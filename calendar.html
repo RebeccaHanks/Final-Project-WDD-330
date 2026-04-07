@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calendar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EventHub</div>
+
+  <div class="search-area">
+    <input placeholder="Search events...">
+    <button onclick="window.location.href='index.html'">Search</button>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="favorites.html">Favorites</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Your Calendar</h2>
+  <div id="calendarList"></div>
+</main>
+
+<script>
+let data = JSON.parse(localStorage.getItem("rsvp")) || [];
+let container = document.getElementById("calendarList");
+
+let grouped = {};
+
+data.forEach(e => {
+  if (!grouped[e.date]) grouped[e.date] = [];
+  grouped[e.date].push(e);
+});
+
+for (let date in grouped) {
+  let section = document.createElement("div");
+  section.innerHTML = `<h3>${date}</h3>`;
+
+  grouped[date].forEach(e => {
+  let div = document.createElement("div");
+
+  div.innerHTML = `
+    <p>${e.name}</p>
+    <button onclick="removeRSVP(${e.id})">Remove</button>
+  `;
+
+  section.appendChild(div);
+});
+
+  container.appendChild(section);
+}
+function removeRSVP(id) {
+  let list = JSON.parse(localStorage.getItem("rsvp")) || [];
+
+  let updated = list.filter(e => e.id !== id);
+
+  localStorage.setItem("rsvp", JSON.stringify(updated));
+
+  location.reload();
+}
+</script>
+
+</body>
+</html>

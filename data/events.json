@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "Networking Meetup",
+    "date": "2026-05-01",
+    "location": "Downtown Hub",
+    "description": "Meet new people and network.",
+    "image": "images/meetup.jpg",
+    "ticket": "https://www.eventbrite.com/"
+  },
+  {
+    "id": 2,
+    "name": "Spring Festival",
+    "date": "2026-05-05",
+    "location": "City Square",
+    "description": "Food, rides, and fun.",
+    "image": "images/festival.jpg",
+    "ticket": "https://www.ticketmaster.com/"
+  },
+  {
+    "id": 3,
+    "name": "Live Concert",
+    "date": "2026-05-08",
+    "location": "Music Hall",
+    "description": "Live music event.",
+    "image": "images/concert.jpg",
+    "ticket": "https://www.ticketmaster.com/"
+  },
+  {
+    "id": 4,
+    "name": "Night Market Festival",
+    "date": "2026-05-12",
+    "location": "Riverfront",
+    "description": "Night food and lights.",
+    "image": "images/night-festival.jpg",
+    "ticket": "https://www.eventbrite.com/"
+  },
+  {
+    "id": 5,
+    "name": "Coding Workshop",
+    "date": "2026-05-15",
+    "location": "Tech Center",
+    "description": "Learn coding basics.",
+    "image": "images/workshop.jpg",
+    "ticket": "https://www.eventbrite.com/"
+  }
+]

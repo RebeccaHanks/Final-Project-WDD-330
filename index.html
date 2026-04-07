@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EventHub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EventHub</div>
+
+  <div class="search-area">
+    <input id="searchInput" placeholder="Search events...">
+    <button onclick="loadEvents()">Search</button>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="favorites.html">Favorites</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Upcoming Events</h2>
+  <div id="events" class="events-grid"></div>
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span onclick="closeModal()" class="close">&times;</span>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/storage.js"></script>
+</body>
+</html>
